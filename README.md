@@ -68,7 +68,7 @@ Firebase Storage is not used: the app displays remote recipe images and does not
    firebase deploy --only firestore:rules
    ```
 
-6. Confirm the Android app has the `INTERNET` permission in `android/app/src/main/AndroidManifest.xml` before running on Android. The inspected manifest did not contain this permission, so Android API access may require that project configuration update.
+6. Android debug and profile manifests already declare the `INTERNET` permission. Before distributing a release APK, verify the merged release manifest also contains it.
 7. Run the app on a configured device or emulator:
 
    ```bash
@@ -85,7 +85,7 @@ The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. Configure
 
 ## Testing status
 
-This documentation update did not run the app or execute tests. The repository's current `test/widget_test.dart` contains a default profile/navigation example and does not test Meal Finder. See the accompanying technical report for a feature-by-feature verification checklist and the status of each item.
+The Pixel 7 emulator walkthrough covered authentication, live recipe discovery, details, favorites, theme switching, and sign-out confirmation. A clean offline dependency/build verification was blocked because the cached `flutter_launcher_icons` package and complete `.dart_tool` package graph were unavailable. No package was downloaded. The existing `test/widget_test.dart` is a scaffold profile/navigation example, not Meal Finder coverage.
 
 ## Project guidelines mapping
 
@@ -101,3 +101,7 @@ This documentation update did not run the app or execute tests. The repository's
 ## License and attribution
 
 Recipe data and images are provided by [TheMealDB](https://www.themealdb.com/). Add the course team's chosen project license and contributor details before publishing the repository.
+
+## Screenshots
+
+Emulator evidence and the complete technical walkthrough are included in [Meal_Finder_Technical_Report.pdf](Meal_Finder_Technical_Report.pdf). Individual captured screens are in [screenshots/](screenshots/).
