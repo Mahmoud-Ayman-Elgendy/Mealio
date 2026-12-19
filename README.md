@@ -1,34 +1,103 @@
 # Meal Finder
 
-Flutter app to search recipes (TheMealDB live API), browse by category, view
-details, and save favorites per user in Cloud Firestore.
+Meal Finder is a Flutter application for discovering recipes through TheMealDB. Users can search for meals, browse categories, open full recipe details, and save favorites to their Firebase account.
 
 ## Features
-- Firebase Auth: sign up / sign in / sign out (with a Yes/No confirmation)
-- Cloud Firestore: favorites at `users/{uid}/favorites/{mealId}` (real-time sync across devices)
-- Live API (TheMealDB, `http`): search, categories, details, random meal
-- Typed `fromJson` models; loading / empty / timeout / offline states with Retry
-- Provider state management; responsive grid (LayoutBuilder)
-- Animations: Hero image, AnimatedSwitcher (heart button + auth title)
-- Dark mode (saved with SharedPreferencesAsync)
-- Bonus: strict Firestore Security Rules (`firestore.rules`) + offline persistence
-  (favorites are stored with full details, so they open offline; a
-  "Syncing changes..." banner shows while changes wait for the server)
 
-## Structure
-```
+- **Account access:** Email and password sign-up, sign-in, and sign-out using Firebase Authentication.
+- **Recipe discovery:** Search by meal name, browse TheMealDB categories, and open a random meal.
+- **Recipe details:** View meal images, category, cuisine, ingredients, and cooking instructions.
+- **Favorites:** Save and remove meals in Cloud Firestore. Favorites are scoped to the signed-in user's UID and update through a real-time stream.
+- **Offline favorite access:** Firestore persistence is enabled, and full recipe details are stored with each favorite so saved meals can be opened offline.
+- **Responsive interface:** A grid adapts to available width, with constrained detail content for larger displays.
+- **App preferences:** Light and dark themes; the selected theme is saved locally.
+- **Feedback and recovery:** Loading, empty, timeout, offline, and API error states include retry actions where supported.
+- **Firestore protection:** `firestore.rules` restricts favorite access to the owning user and validates the meal document ID.
+
+## Screens and navigation
+
+1. **Authentication:** Sign in or create an account. Successful authentication opens the home screen.
+2. **Home:** Search meals, select a category, open a random meal, view favorites, switch theme, or sign out.
+3. **Meal details:** Open a recipe from search results or favorites; toggle its favorite status.
+4. **Favorites:** Browse saved meals, open their details, or remove them with a swipe.
+
+## Architecture
+
+```text
 lib/
-  models/      meal.dart, category.dart
-  services/    meal_service.dart, favorites_service.dart
-  providers/   auth_provider.dart, meal_provider.dart, theme_provider.dart
-  screens/     auth, home, meal_detail, favorites
-  widgets/     meal_card.dart, state_views.dart, theme_toggle.dart
+  models/       Typed API and Firestore data models
+  providers/    Authentication, meal discovery, and theme state
+  screens/      Authentication, home, favorites, and meal details
+  services/     TheMealDB requests and Firestore favorites
+  widgets/      Meal cards, loading/error/empty states, and theme toggle
 ```
+
+`Provider` exposes app state to the UI. `MealService` handles TheMealDB requests and maps JSON responses to `Meal` and `Category` models. `FavoritesService` reads and writes user-scoped Firestore documents. Firebase configuration is initialized from `lib/firebase_options.dart`.
+
+## Requirements
+
+- Flutter SDK and Dart SDK compatible with the constraints in `pubspec.yaml`.
+- A Firebase project with **Email/Password** Authentication enabled and Cloud Firestore created.
+- FlutterFire CLI for generating platform configuration.
+- Internet access for TheMealDB and Firebase services.
+
+Firebase Storage is not used: the app displays remote recipe images and does not upload user media or files.
 
 ## Setup
-1. `flutter pub add firebase_core firebase_auth cloud_firestore provider http shared_preferences`
-2. `dart pub global activate flutterfire_cli` then `flutterfire configure`
-   (generates `lib/firebase_options.dart`, which is git-ignored)
-3. Firebase console: enable Email/Password auth, create Firestore, paste `firestore.rules`
-4. Android: `<uses-permission android:name="android.permission.INTERNET"/>` in `AndroidManifest.xml`
-5. `flutter run` | APK: `flutter build apk --release`
+
+1. Install Flutter and verify the installation with `flutter doctor`.
+2. From the project root, install the dependencies declared in `pubspec.yaml`:
+
+   ```bash
+   flutter pub get
+   ```
+
+3. Configure FlutterFire for the Firebase project and the target platforms:
+
+   ```bash
+   dart pub global activate flutterfire_cli
+   flutterfire configure
+   ```
+
+   This generates `lib/firebase_options.dart`. Keep project configuration appropriate for your repository; never commit service-account credentials or private keys.
+
+4. In Firebase Console, enable Email/Password under Authentication and create a Cloud Firestore database.
+5. Publish the supplied rules to Firestore (Firebase Console or Firebase CLI):
+
+   ```bash
+   firebase deploy --only firestore:rules
+   ```
+
+6. Confirm the Android app has the `INTERNET` permission in `android/app/src/main/AndroidManifest.xml` before running on Android. The inspected manifest did not contain this permission, so Android API access may require that project configuration update.
+7. Run the app on a configured device or emulator:
+
+   ```bash
+   flutter run
+   ```
+
+## Build an Android APK
+
+```bash
+flutter build apk --release
+```
+
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. Configure Firebase for Android and verify the Android internet permission before distributing the build.
+
+## Testing status
+
+This documentation update did not run the app or execute tests. The repository's current `test/widget_test.dart` contains a default profile/navigation example and does not test Meal Finder. See the accompanying technical report for a feature-by-feature verification checklist and the status of each item.
+
+## Project guidelines mapping
+
+| Guideline | Project evidence |
+|---|---|
+| At least 3-4 connected screens | Authentication, home, meal details, and favorites |
+| Firebase Authentication and Firestore | Email/password auth; user-scoped real-time favorites |
+| Live external API and typed models | TheMealDB through `http`; `Meal.fromJson` and `Category.fromJson` |
+| State management and responsive UI | Provider; width-based meal grid and constrained details |
+| README and clean `.gitignore` | This guide; Flutter build and cache artifacts are ignored |
+| Technical report and demo | See the accompanying report; demonstrate API, Firebase, and recovery paths |
+
+## License and attribution
+
+Recipe data and images are provided by [TheMealDB](https://www.themealdb.com/). Add the course team's chosen project license and contributor details before publishing the repository.
