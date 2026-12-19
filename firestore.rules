@@ -1,9 +1,14 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // each user can read/write ONLY his own data
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    // Each user can only touch their own favorites
+    match /users/{uid}/favorites/{mealId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      // saved data must belong to the same meal id as the document
+      allow create, update: if request.auth != null
+                            && request.auth.uid == uid
+                            && request.resource.data.id == mealId;
     }
+    // Everything else is denied by default
   }
 }

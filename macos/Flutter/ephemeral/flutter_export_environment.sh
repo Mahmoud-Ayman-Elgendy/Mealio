@@ -1,8 +1,8 @@
 #!/bin/sh
 # This is a generated file; do not edit or check into version control.
-export "FLUTTER_ROOT=C:\flutter"
-export "FLUTTER_APPLICATION_PATH=D:\FCDS cys\Sem-5\Mobile Programming\Smart Habit Tracker App\smart_habit_tracker_app"
-export "FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=D:\FCDS cys\Sem-5\Mobile Programming\Smart Habit Tracker App\smart_habit_tracker_app\macos\Flutter\ephemeral\Packages\.packages\FlutterFramework"
+export "FLUTTER_ROOT=C:\Flutter"
+export "FLUTTER_APPLICATION_PATH=D:\FCDS\Sem 5\Mobile programing\Flutter_TEST\flutter_application_1"
+export "FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=D:\FCDS\Sem 5\Mobile programing\Flutter_TEST\flutter_application_1\macos\Flutter\ephemeral\Packages\.packages\FlutterFramework"
 export "COCOAPODS_PARALLEL_CODE_SIGN=true"
 export "FLUTTER_BUILD_DIR=build"
 export "FLUTTER_BUILD_NAME=1.0.0"
