@@ -1,6 +1,8 @@
-# Meal Finder
+# Mealio
 
-Meal Finder is a Flutter application for discovering recipes through TheMealDB. Users can search for meals, browse categories, open full recipe details, and save favorites to their Firebase account.
+**Team:** Mahmoud Ayman Mohamed Mostafa Elgendy (2405162), Abd Elrahman Ashraf Ezzat Ahmed Barakat (2405127), Mohamed Khaled Abdelsalam Abdelghafar Soliman (2405043)
+
+Mealio is a Flutter application for discovering recipes through TheMealDB. Users can search for meals, browse categories, open full recipe details, and save favorites to their Firebase account.
 
 ## Features
 
@@ -85,7 +87,7 @@ The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. Configure
 
 ## Testing status
 
-The Pixel 7 emulator walkthrough covered authentication, live recipe discovery, details, favorites, theme switching, and sign-out confirmation. A clean offline dependency/build verification was blocked because the cached `flutter_launcher_icons` package and complete `.dart_tool` package graph were unavailable. No package was downloaded. The existing `test/widget_test.dart` is a scaffold profile/navigation example, not Meal Finder coverage.
+The Pixel 7 emulator walkthrough covered authentication, live recipe discovery, details, favorites, theme switching, and sign-out confirmation. A clean offline dependency/build verification was blocked because the cached `flutter_launcher_icons` package and complete `.dart_tool` package graph were unavailable. No package was downloaded. The existing `test/widget_test.dart` is a scaffold profile/navigation example, not Mealio coverage.
 
 ## Project guidelines mapping
 
@@ -98,10 +100,64 @@ The Pixel 7 emulator walkthrough covered authentication, live recipe discovery, 
 | README and clean `.gitignore` | This guide; Flutter build and cache artifacts are ignored |
 | Technical report and demo | See the accompanying report; demonstrate API, Firebase, and recovery paths |
 
-## License and attribution
-
-Recipe data and images are provided by [TheMealDB](https://www.themealdb.com/). Add the course team's chosen project license and contributor details before publishing the repository.
-
 ## Screenshots
 
-Emulator evidence and the complete technical walkthrough are included in [Meal_Finder_Technical_Report.pdf](Meal_Finder_Technical_Report.pdf). Individual captured screens are in [screenshots/](screenshots/).
+These screens were captured in the Pixel 7 emulator during the walkthrough described in the report. They are kept in the [`screenshots/`](screenshots/) folder.
+
+The sign-in screen with the email and password fields. An account is created from the same screen with Sign up.
+
+![Sign-in screen](screenshots/01-sign-in.png)
+
+Home in the light theme, with the search field, the category chips, and the meal grid.
+
+![Home in the light theme](screenshots/02-home-light.png)
+
+The same home screen in the dark theme. The layout stays the same and only the colours change.
+
+![Home in the dark theme](screenshots/03-home-dark.png)
+
+Search for pasta and the matching meal returned by TheMealDB.
+
+![Search for pasta](screenshots/04-search-pasta.png)
+
+The Beef category selected from the chips, with the meals that belong to it.
+
+![Beef category results](screenshots/05-category-beef.png)
+
+A random recipe opened from the home screen.
+
+![Random recipe opened](screenshots/06-random-recipe.png)
+
+Recipe details with the ingredients and instructions, before the heart is tapped.
+
+![Recipe details, heart not set](screenshots/07-details-not-saved.png)
+
+The same recipe after the heart tap. The heart is red, so the meal is saved to Favorites.
+
+![Recipe details, heart set](screenshots/08-details-saved.png)
+
+Favorites for an account with nothing saved yet.
+
+![Favorites with no saved meals](screenshots/09-favorites-empty.png)
+
+Favorites with one saved meal, Chicken Handi.
+
+![Favorites with one saved meal](screenshots/10-favorites-saved.png)
+
+The saved meal opened again from the Favorites list.
+
+![Saved meal opened again](screenshots/11-favorites-opened.png)
+
+A swipe to the left reveals the red delete action. The swipe was only shown for the demo and the meal was not deleted.
+
+![Swipe left to reveal delete](screenshots/12-favorites-swipe-delete.png)
+
+Sign out asks for confirmation before it leaves the account. No was selected here.
+
+![Sign-out confirmation](screenshots/13-sign-out-confirm.png)
+
+The full walkthrough, with the same figures and their captions, is in [Mealio_Report.pdf](Mealio_Report.pdf).
+
+## License and attribution
+
+Recipe data and images are provided by [TheMealDB](https://www.themealdb.com/). Mealio was built by Mahmoud Ayman Mohamed Mostafa Elgendy, Abd Elrahman Ashraf Ezzat Ahmed Barakat, and Mohamed Khaled Abdelsalam Abdelghafar Soliman.
