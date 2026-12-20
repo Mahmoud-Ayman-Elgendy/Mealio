@@ -1,11 +1,10 @@
 # Mealio
 
-**Team:**
--Mahmoud Ayman Mohamed Mostafa Elgendy (2405162)
--Abd Elrahman Ashraf Ezzat Ahmed Barakat (2405127)
--Mohamed Khaled Abdelsalam Abdelghafar Soliman (2405043)
-
 Mealio is a Flutter application for discovering recipes through TheMealDB. Users can search for meals, browse categories, open full recipe details, and save favorites to their Firebase account.
+
+- Mahmoud Ayman Mohamed Mostafa Elgendy — 2405162
+- Abd Elrahman Ashraf Ezzat Ahmed Barakat — 2405127
+- Mohamed Khaled Abdelsalam Abdelghafar Soliman — 2405043
 
 ## Features
 
